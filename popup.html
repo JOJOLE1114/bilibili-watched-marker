@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>B站观看定位</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      width: 330px;
+      margin: 0;
+      padding: 16px;
+      font: 13px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #18191c;
+      background: #fff;
+    }
+    .header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .logo {
+      width: 34px; height: 34px; border-radius: 9px; background: #fb7299;
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 19px; font-weight: 700;
+    }
+    .title { font-size: 15px; font-weight: 700; line-height: 1.3; }
+    .subtitle { font-size: 11px; color: #9499a0; }
+
+    .section-label { font-size: 11px; color: #9499a0; margin: 12px 0 6px; }
+    .card {
+      background: #f6f7f8; border-radius: 10px; padding: 10px 12px;
+    }
+    .v-title {
+      font-weight: 600; font-size: 13px; margin-bottom: 4px;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden; word-break: break-all;
+    }
+    .meta { font-size: 11.5px; color: #61666d; }
+    .empty { color: #9499a0; font-size: 12px; }
+    .btns { display: flex; gap: 8px; margin-top: 10px; }
+    .btn {
+      flex: 1; border: none; border-radius: 8px; padding: 8px 0;
+      font-size: 12.5px; font-weight: 600; cursor: pointer;
+      background: #f1f2f3; color: #18191c;
+    }
+    .btn:hover { background: #ffe8ef; color: #fb7299; }
+    .btn.primary { background: #fb7299; color: #fff; }
+    .btn.primary:hover { background: #f25d8e; color: #fff; }
+    .btn:disabled { opacity: .45; cursor: default; pointer-events: none; }
+
+    .recent { display: flex; flex-direction: column; gap: 4px; max-height: 200px; overflow-y: auto; }
+    .recent-item {
+      display: flex; align-items: center; gap: 6px; padding: 6px 8px;
+      border-radius: 8px; background: #f6f7f8;
+    }
+    .recent-main { flex: 1; min-width: 0; }
+    .recent-title { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .recent-sub { font-size: 11px; color: #9499a0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini {
+      flex: none; border: none; background: #fff; color: #fb7299; border-radius: 6px;
+      padding: 4px 7px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .mini:hover { background: #ffe8ef; }
+
+    .setting { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; font-size: 12.5px; }
+    .setting select {
+      border: 1px solid #e3e5e7; border-radius: 6px; padding: 4px 6px; font-size: 12px; color: #18191c; background: #fff;
+    }
+    input[type="checkbox"] { accent-color: #fb7299; width: 15px; height: 15px; }
+    .footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+    .link-btn { border: none; background: none; color: #9499a0; font-size: 11.5px; cursor: pointer; padding: 2px 0; }
+    .link-btn:hover { color: #fb7299; }
+    .msg { font-size: 11.5px; color: #61666d; min-height: 16px; }
+    .msg.error { color: #f25d8e; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">✓</div>
+    <div>
+      <div class="title">B站观看定位</div>
+      <div class="subtitle">进 UP 主主页自动找到刚看的视频</div>
+    </div>
+  </div>
+
+  <div class="section-label">刚才观看</div>
+  <div class="card" id="lastCard">
+    <div class="empty" id="lastEmpty">还没有记录，先去打开一个 B 站视频吧。</div>
+    <div id="lastInfo" hidden>
+      <div class="v-title" id="lastTitle"></div>
+      <div class="meta" id="lastMeta"></div>
+    </div>
+    <div class="btns" id="lastBtns" hidden>
+      <button class="btn primary" id="openUploadBtn">在投稿列表定位</button>
+      <button class="btn" id="openDynBtn">在动态中定位</button>
+    </div>
+  </div>
+
+  <div class="section-label">最近观看的 UP 主</div>
+  <div class="recent" id="recentList"></div>
+
+  <div class="section-label">设置</div>
+  <div class="card">
+    <div class="setting">
+      <span>进入 UP 主主页自动定位</span>
+      <input type="checkbox" id="autoLocate">
+    </div>
+    <div class="setting">
+      <span>主页未找到时前往</span>
+      <select id="preferredTab">
+        <option value="dynamic">动态（时间流）</option>
+        <option value="upload">投稿列表（按顺序）</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="msg" id="msg"></span>
+    <button class="link-btn" id="clearBtn">清空记录</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

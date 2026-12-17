@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "B站观看定位",
+  "version": "2.0.0",
+  "description": "从视频页点进UP主主页时，自动在投稿列表或动态中定位并高亮刚才观看的视频，显示投稿顺序位置与相邻作品。",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://api.bilibili.com/*",
+    "https://www.bilibili.com/*",
+    "https://space.bilibili.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.bilibili.com/*"
+      ],
+      "js": ["video.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://space.bilibili.com/*"
+      ],
+      "js": ["space.js"],
+      "css": ["space.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

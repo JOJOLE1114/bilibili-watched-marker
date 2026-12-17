@@ -1,0 +1,52 @@
+/* B站观看定位 - 页面高亮样式（尽量用 !important 覆盖站点样式） */
+
+.bwm-highlight {
+  position: relative !important;
+  outline: 3px solid #fb7299 !important;
+  outline-offset: 2px !important;
+  border-radius: 10px !important;
+  background-color: rgba(251, 114, 153, 0.07) !important;
+  box-shadow: 0 0 0 6px rgba(251, 114, 153, 0.16), 0 10px 32px rgba(251, 114, 153, 0.3) !important;
+  transition: box-shadow 0.3s ease, outline-color 0.3s ease !important;
+  animation: bwm-pulse 1.5s ease-out 3 !important;
+  z-index: 20 !important;
+  scroll-margin-top: 90px !important;
+}
+
+.bwm-tag {
+  position: absolute !important;
+  top: 8px !important;
+  left: 8px !important;
+  z-index: 2147483001 !important;
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, #fb7299, #ff9db8) !important;
+  color: #ffffff !important;
+  font: 600 12px/1.45 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif !important;
+  letter-spacing: 0.3px !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+  box-shadow: 0 2px 10px rgba(251, 114, 153, 0.45) !important;
+  text-shadow: none !important;
+}
+
+/* 上一个 / 下一个相邻作品的短暂提示 */
+.bwm-neighbor {
+  outline: 2px dashed #00aeec !important;
+  outline-offset: 2px !important;
+  border-radius: 8px !important;
+  box-shadow: 0 0 0 5px rgba(0, 174, 236, 0.18) !important;
+  transition: box-shadow 0.3s ease !important;
+}
+
+@keyframes bwm-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(251, 114, 153, 0.55), 0 10px 32px rgba(251, 114, 153, 0.3);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(251, 114, 153, 0), 0 10px 32px rgba(251, 114, 153, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(251, 114, 153, 0), 0 10px 32px rgba(251, 114, 153, 0.3);
+  }
+}
