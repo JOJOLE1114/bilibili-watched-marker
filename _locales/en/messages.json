@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "Bilibili Watched Locator"
+  },
+  "extDesc": {
+    "message": "Locate and highlight the video you just watched on the uploader's Bilibili space page, with its rank and neighbouring works."
+  }
+}
