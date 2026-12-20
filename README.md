@@ -1,5 +1,7 @@
 # B站观看定位（Bilibili Watched Locator）
 
+[![Microsoft Edge Add-ons](https://img.shields.io/badge/Microsoft%20Edge%20Add--ons-B站观看定位-fb7299)](https://microsoftedge.microsoft.com/addons/detail/ellnccnpccagjgabpgndehagblijbce)
+
 在 B 站看完一个视频，点进 UP 主主页时，自动在**投稿列表**或**动态**里找到刚才看的那条视频——滚动到它、高亮它，并告诉你它的投稿顺序和在它前后的相邻作品。
 
 一个纯本地运行的 Edge / Chrome 浏览器扩展（Manifest V3），无后端、无账号、不收集任何数据。
@@ -16,17 +18,22 @@
 
 ## 安装
 
-### 从源码加载（当前方式）
+### 从商店安装（推荐）
+
+[**→ 在 Microsoft Edge 加载项获取「B站观看定位」**](https://microsoftedge.microsoft.com/addons/detail/ellnccnpccagjgabpgndehagblijbce)
+
+- Store ID：`0RDCKB0P618B`
+- 扩展 ID（CRX ID）：`ellnccnpccagjgabpgndehagblijbce`
+
+> 扩展已于 2026-12-17 提交 Microsoft Edge 加载项商店审核；若链接暂时打不开，说明仍在审核 / 商店页面尚未生效，可先按下面的方式从源码加载。
+
+### 从源码加载（开发 / 商店未生效时）
 
 1. 下载或 `git clone` 本仓库。
 2. 打开 `edge://extensions`（Chrome 为 `chrome://extensions`），开启「开发人员模式 / Developer mode」。
 3. 点击「加载已解压的扩展程序 / Load unpacked」，选择本仓库根目录（里面直接能看到 `manifest.json`）。
 4. 建议在 B 站保持网页登录状态。
 5. 把扩展图标固定到工具栏，方便看状态。
-
-### 商店版本
-
-尚未上架。上架后此处会补充商店链接。
 
 ## 使用
 
@@ -67,8 +74,10 @@ space.js          空间页：面板、高亮、自动翻页 / 滚动查找
 space.css         空间页样式
 popup.html/js     工具栏弹窗：设置、最近观看、清空记录
 icon16/48/128.png 图标
+_locales/         扩展名称与简介的多语言（en / zh_CN）
 tools/make_icons.py 图标生成脚本（纯 Python，无依赖）
 PRIVACY.md        隐私政策
+LICENSE           MIT 许可证
 ```
 
 ## 权限说明
